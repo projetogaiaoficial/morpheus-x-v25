@@ -1,0 +1,302 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #0D0208;
+  --foreground: #00FF41;
+  --card: #1A1A1A;
+  --card-foreground: #00FF41;
+  --popover: #1A1A1A;
+  --popover-foreground: #00FF41;
+  --primary: #00FF41;
+  --primary-foreground: #0D0208;
+  --secondary: #003B00;
+  --secondary-foreground: #39FF14;
+  --muted: #003B00;
+  --muted-foreground: #39FF14;
+  --accent: #39FF14;
+  --accent-foreground: #0D0208;
+  --destructive: #FF0000;
+  --border: #00FF41;
+  --input: #1A1A1A;
+  --ring: #00FF41;
+  --chart-1: #00FF41;
+  --chart-2: #39FF14;
+  --chart-3: #003B00;
+  --chart-4: #00FF41;
+  --chart-5: #39FF14;
+  --sidebar: #0D0208;
+  --sidebar-foreground: #00FF41;
+  --sidebar-primary: #00FF41;
+  --sidebar-primary-foreground: #0D0208;
+  --sidebar-accent: #003B00;
+  --sidebar-accent-foreground: #39FF14;
+  --sidebar-border: #00FF41;
+  --sidebar-ring: #00FF41;
+}
+
+.dark {
+  --background: #0D0208;
+  --foreground: #00FF41;
+  --card: #1A1A1A;
+  --card-foreground: #00FF41;
+  --popover: #1A1A1A;
+  --popover-foreground: #00FF41;
+  --primary: #00FF41;
+  --primary-foreground: #0D0208;
+  --secondary: #003B00;
+  --secondary-foreground: #39FF14;
+  --muted: #003B00;
+  --muted-foreground: #39FF14;
+  --accent: #39FF14;
+  --accent-foreground: #0D0208;
+  --destructive: #FF0000;
+  --border: #00FF41;
+  --input: #1A1A1A;
+  --ring: #00FF41;
+  --chart-1: #00FF41;
+  --chart-2: #39FF14;
+  --chart-3: #003B00;
+  --chart-4: #00FF41;
+  --chart-5: #39FF14;
+  --sidebar: #0D0208;
+  --sidebar-foreground: #00FF41;
+  --sidebar-primary: #00FF41;
+  --sidebar-primary-foreground: #0D0208;
+  --sidebar-accent: #003B00;
+  --sidebar-accent-foreground: #39FF14;
+  --sidebar-border: #00FF41;
+  --sidebar-ring: #00FF41;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-mono;
+    overflow: hidden;
+  }
+}
+
+/* Matrix Rain Animation */
+@keyframes matrix-rain {
+  0% {
+    transform: translateY(-100vh);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.matrix-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.matrix-column {
+  position: absolute;
+  top: -100vh;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: #00FF41;
+  animation: matrix-rain linear infinite;
+  white-space: nowrap;
+}
+
+/* Glitch Effect */
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+.glitch {
+  animation: glitch 0.3s ease-in-out infinite alternate;
+}
+
+/* Neon Glow Effect */
+.neon-glow {
+  text-shadow: 0 0 5px #00FF41, 0 0 10px #00FF41, 0 0 15px #00FF41, 0 0 20px #00FF41;
+}
+
+.neon-border {
+  border: 1px solid #00FF41;
+  box-shadow: 0 0 5px #00FF41, inset 0 0 5px #00FF41;
+}
+
+/* Typing Animation */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from, to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #00FF41;
+  }
+}
+
+.typing-animation {
+  overflow: hidden;
+  border-right: 2px solid #00FF41;
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+/* Pulse Effect */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Scan Lines Effect */
+.scan-lines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    transparent 50%,
+    rgba(0, 255, 65, 0.03) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+/* Terminal Style */
+.terminal {
+  background: #0D0208;
+  border: 1px solid #00FF41;
+  border-radius: 4px;
+  padding: 1rem;
+  font-family: 'Courier New', monospace;
+  color: #00FF41;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+.terminal::before {
+  content: '> ';
+  color: #39FF14;
+}
+
+/* Matrix Button */
+.matrix-button {
+  background: transparent;
+  border: 1px solid #00FF41;
+  color: #00FF41;
+  padding: 0.5rem 1rem;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.matrix-button:hover {
+  background: #00FF41;
+  color: #0D0208;
+  box-shadow: 0 0 15px #00FF41;
+  text-shadow: none;
+}
+
+/* Status Indicators */
+.status-online {
+  color: #00FF41;
+  text-shadow: 0 0 5px #00FF41;
+}
+
+.status-offline {
+  color: #FF0000;
+  text-shadow: 0 0 5px #FF0000;
+}
+
+.status-warning {
+  color: #FFFF00;
+  text-shadow: 0 0 5px #FFFF00;
+}
+
